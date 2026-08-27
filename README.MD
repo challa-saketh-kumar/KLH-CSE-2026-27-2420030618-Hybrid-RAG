@@ -1,6 +1,6 @@
-# Adaptive Hybrid RAG Framework for Context-Aware Document Intelligence
+# Hybrid RAG-Based Intelligent Document Question Answering
 
-> AI Driven Language Technologies (ADLT) Course Repository  
+> AI Driven Language Technologies (ADLT) Course Mini Project
 > Department of Computer Science & Engineering | KLH University
 
 ---
@@ -9,86 +9,75 @@
 
 **Course:** AI Driven Language Technologies (ADLT)
 
-**Mini Project Title:**  
-Hybrid RAG Framework for Intelligent Document Question Answering
+**Project Title:**
+**Hybrid RAG-Based Intelligent Document Question Answering**
 
-**Major Project Title:**  
-Adaptive Hybrid RAG Framework for Context-Aware Document Intelligence
-
-This repository contains all project-related work, including documentation, literature survey, implementation, reports, presentations, evaluation results, and future enhancements developed as part of the AI Driven Language Technologies course.
+This repository contains the implementation, documentation, experiments, results, and project deliverables for a Hybrid Retrieval-Augmented Generation (RAG) based document question-answering system developed as part of the AI Driven Language Technologies course.
 
 ---
 
 # 👨‍💻 Team Members
 
-| Name | Roll Number |
-|------|-------------|
-| Agastya Singh | 2420030690 |
-| M HariHaran | 2420030243 |
-| Challa Saketh Kumar | 2420030618 |
-| Sanchay Krishna G | 2420090039 |
+| Name                | Roll Number |
+| ------------------- | ----------- |
+| Agastya Singh       | 2420030690  |
+| M HariHaran         | 2420030243  |
+| Challa Saketh Kumar | 2420030618  |
+| Sanchay Krishna G   | 2420090039  |
 
 ---
 
-# 👨‍🏫 Faculty 
+# 👨‍🏫 Faculty
 
 **Dr. K. Swanthana**
-
 Department of Computer Science & Engineering
-
 KLH University
 
 ---
 
 # 📖 Project Abstract
 
-The proposed project focuses on developing an **Adaptive Hybrid Retrieval-Augmented Generation (RAG) Framework** for intelligent document understanding.
+The project focuses on developing a **Hybrid Retrieval-Augmented Generation (RAG)** system for intelligent document question answering. The system allows users to upload documents and ask natural-language questions based on their content.
 
-The framework enables users to upload multiple documents (PDF, DOCX, TXT), retrieve relevant information using **Hybrid Retrieval (BM25 + Semantic Search with FAISS)**, and generate accurate context-aware answers using a Large Language Model (LLM).
+The system combines **BM25 keyword-based retrieval** with **semantic vector retrieval using FAISS and Sentence Transformers** to identify relevant document sections. The retrieved information is provided as context to a Large Language Model (LLM), which generates context-aware answers along with relevant source information.
 
-The major project extends the basic Hybrid RAG pipeline by incorporating adaptive retrieval strategies, cross-document reasoning, contradiction detection, evidence strength estimation, explainable evidence navigation, and document summarization to improve transparency, reliability, and enterprise knowledge management.
+The mini project focuses on implementing the core Hybrid RAG pipeline, including document processing, chunking, embedding generation, retrieval, context generation, and question answering.
 
 ---
 
 # 🎯 Project Objectives
 
-- Upload and process multiple documents
-- Extract and preprocess document text
-- Perform intelligent document chunking
-- Generate semantic embeddings
-- Store embeddings using FAISS
-- Create BM25 keyword index
-- Implement Hybrid Retrieval
-- Extend to Adaptive Hybrid Retrieval
-- Generate context-aware answers using an LLM
-- Display source citations
-- Highlight supporting evidence
-- Support conversational document interaction
-- Generate document summaries
-- Detect contradictions across documents
-- Estimate evidence strength
+* Upload and process documents
+* Extract and preprocess document text
+* Split documents into meaningful chunks
+* Generate semantic embeddings
+* Store embeddings using FAISS
+* Create a BM25 keyword index
+* Implement Hybrid Retrieval
+* Generate context-aware answers using an LLM
+* Display relevant source information
+* Provide an interactive document question-answering interface
 
 ---
 
 # 🛠️ Technologies Used
 
-- Python
-- LangChain
-- FAISS
-- BM25
-- Sentence Transformers (BGE)
-- Hugging Face Transformers
-- Llama 3 / Mistral
-- FastAPI
-- Streamlit
-- Git
-- GitHub
+* Python
+* LangChain
+* FAISS
+* BM25
+* Sentence Transformers
+* Hugging Face Transformers
+* Llama / Mistral
+* Streamlit
+* Git
+* GitHub
 
 ---
 
 # 📂 Repository Structure
 
-```
+```text
 .
 ├── src/
 ├── docs/
@@ -102,86 +91,114 @@ The major project extends the basic Hybrid RAG pipeline by incorporating adaptiv
 
 ### Folder Description
 
-**src/**  
-Source code including backend, frontend, document processing, retrieval, embeddings, and utility modules.
+**src/**
+Contains the main source code for document processing, chunking, embeddings, retrieval, and question answering.
 
-**docs/**  
-Architecture diagrams, literature survey, research notes, design documents, and technical documentation.
+**docs/**
+Contains architecture diagrams, literature survey, research notes, and technical documentation.
 
-**data/**  
-Sample datasets, document references, and dataset descriptions.
+**data/**
+Contains sample documents, datasets, and dataset-related information.
 
-**results/**  
-Experimental results, screenshots, benchmark evaluations, and demo outputs.
+**results/**
+Contains screenshots, experimental results, and system outputs.
 
-**reports/**  
-Presentation slides, review submissions, and project reports.
+**reports/**
+Contains project reports, presentations, and review submissions.
 
 ---
 
 # ⚙️ Getting Started
 
-Clone the repository
+### Clone the Repository
 
 ```bash
 git clone https://github.com/<username>/<repository-name>.git
 ```
 
-Navigate to the repository
+### Navigate to the Repository
 
 ```bash
 cd <repository-name>
 ```
 
-Install dependencies
+### Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the application
+### Run the Application
 
 ```bash
 streamlit run app.py
 ```
 
-> The setup instructions will be updated as development progresses.
+> Setup instructions may be updated as implementation progresses.
+
+---
+
+# 🔄 Hybrid RAG Pipeline
+
+```text
+Documents
+    ↓
+Text Extraction
+    ↓
+Document Chunking
+    ↓
+ ┌───────────────────────┐
+ │                       │
+BM25 Retrieval     Semantic Retrieval
+ │                       │
+ └───────────┬───────────┘
+             ↓
+      Hybrid Retrieval
+             ↓
+     Relevant Context
+             ↓
+          LLM
+             ↓
+      Generated Answer
+```
 
 ---
 
 # 📅 Development Status
 
-| Phase | Status |
-|--------|--------|
-| Project Planning | ✅ Completed |
-| Literature Survey | ✅ Completed |
-| Research Gap Identification | ✅ Completed |
-| System Architecture | 🔄 In Progress |
-| Implementation | ⏳ Upcoming |
-| Testing & Evaluation | ⏳ Upcoming |
+| Phase                       | Status         |
+| --------------------------- | -------------- |
+| Project Planning            | ✅ Completed    |
+| Literature Survey           | ✅ Completed    |
+| Research Gap Identification | ✅ Completed    |
+| System Architecture         | 🔄 In Progress |
+| Document Processing         | ⏳ Upcoming     |
+| Hybrid Retrieval            | ⏳ Upcoming     |
+| LLM Integration             | ⏳ Upcoming     |
+| Testing & Evaluation        | ⏳ Upcoming     |
 
 ---
 
 # 📊 Expected Outcomes
 
-- Hybrid document retrieval using BM25 and FAISS
-- Context-aware document question answering
-- Explainable AI with source highlighting
-- Adaptive retrieval strategy
-- Cross-document reasoning
-- Contradiction detection
-- Evidence strength estimation
-- Intelligent enterprise document analysis
+* Effective document-based question answering
+* Combination of keyword and semantic retrieval
+* Improved retrieval of relevant document information
+* Context-aware LLM responses
+* Source-aware answers
+* Interactive document analysis interface
 
 ---
 
 # 📌 Repository Guidelines
 
-- Follow weekly commits with meaningful commit messages.
-- Each team member contributes using their own GitHub account.
-- Maintain documentation for every development phase.
-- Tag important milestones (Review-1, Review-2, Final).
-- Do not upload API keys, credentials, or confidential datasets.
+* Maintain meaningful commits throughout development.
+* Each team member contributes using their own GitHub account.
+* Document important development phases.
+* Maintain organized project folders.
+* Do not upload API keys or credentials.
+* Do not upload confidential datasets.
+* Keep `requirements.txt` updated when dependencies change.
 
 ---
 
@@ -189,4 +206,4 @@ streamlit run app.py
 
 This repository is maintained as part of the **AI Driven Language Technologies (ADLT)** course offered by the Department of Computer Science & Engineering, KLH University.
 
-The repository serves as the central workspace for tracking project progress, documentation, implementation, evaluation, and deliverables throughout the course.
+The repository serves as the central workspace for the development, documentation, experimentation, evaluation, and submission of the Hybrid RAG mini project.
